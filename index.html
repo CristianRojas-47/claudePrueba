@@ -38,6 +38,15 @@
         required
       />
 
+      <label for="direccion">Dirección</label>
+      <input
+        type="text"
+        id="direccion"
+        name="direccion"
+        placeholder="Ej. Calle 123 #45-67"
+        required
+      />
+
       <button type="submit">Enviar</button>
       <div id="resultado" role="status"></div>
     </form>
@@ -50,8 +59,14 @@
           const p = document.getElementById("primerNombre").value.trim();
           const s = document.getElementById("segundoNombre").value.trim();
           const t = document.getElementById("telefono").value.trim();
+          const d = document.getElementById("direccion").value.trim();
           document.getElementById("resultado").textContent =
-            "Recibido: " + [p, s].filter(Boolean).join(" ") + " — Tel: " + t;
+            "Recibido: " +
+            [p, s].filter(Boolean).join(" ") +
+            " — Tel: " +
+            t +
+            " — Dirección: " +
+            d;
         });
     </script>
   </body>
