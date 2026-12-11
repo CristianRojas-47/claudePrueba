@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Formulario de contacto</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <form id="formulario">
+      <h1>Datos de contacto</h1>
+
+      <label for="primerNombre">Primer nombre</label>
+      <input
+        type="text"
+        id="primerNombre"
+        name="primerNombre"
+        placeholder="Ej. María"
+        required
+      />
+
+      <label for="segundoNombre">Segundo nombre</label>
+      <input
+        type="text"
+        id="segundoNombre"
+        name="segundoNombre"
+        placeholder="Ej. Fernanda (opcional)"
+      />
+
+      <label for="telefono">Teléfono</label>
+      <input
+        type="tel"
+        id="telefono"
+        name="telefono"
+        placeholder="3001234567"
+        pattern="[0-9]{7,10}"
+        title="Entre 7 y 10 dígitos"
+        required
+      />
+
+      <button type="submit">Enviar</button>
+      <div id="resultado" role="status"></div>
+    </form>
+
+    <script>
+      document
+        .getElementById("formulario")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const p = document.getElementById("primerNombre").value.trim();
+          const s = document.getElementById("segundoNombre").value.trim();
+          const t = document.getElementById("telefono").value.trim();
+          document.getElementById("resultado").textContent =
+            "Recibido: " + [p, s].filter(Boolean).join(" ") + " — Tel: " + t;
+        });
+    </script>
+  </body>
+</html>
